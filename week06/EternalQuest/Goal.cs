@@ -1,3 +1,4 @@
+// Base class for shared goal data and behavior. Derived classes define their own progress rules.
 public abstract class Goal
 {
     private string _shortName;
@@ -17,10 +18,13 @@ public abstract class Goal
 
     public int GetPoints() => _points;
 
+    // Most goals have no completion bonus; ChecklistGoal overrides this method.
     public virtual int GetBonusPoints() => 0;
 
+    // Each derived goal handles an event according to its own rules.
     public abstract void RecordEvent();
 
+    // The manager uses this result to display status and decide whether the goal can be recorded again.
     public abstract bool IsComplete();
 
     // Derived goals can add their own progress details to this shared format.
@@ -34,5 +38,6 @@ public abstract class Goal
     protected static string EncodeField(string value) =>
         Uri.EscapeDataString(value ?? string.Empty);
 
+    // Each derived goal serializes its specific fields so the manager can save and restore it.
     public abstract string GetRepresentation();
 }

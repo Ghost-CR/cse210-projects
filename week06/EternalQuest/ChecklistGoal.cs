@@ -1,3 +1,4 @@
+// A goal that counts events, awards points each time, and grants a bonus at its target.
 public class ChecklistGoal : Goal
 {
     private int _amountCompleted;
@@ -13,6 +14,7 @@ public class ChecklistGoal : Goal
         int amountCompleted = 0
     ) : base(shortName, description, points)
     {
+        // Validate saved or newly entered values before storing the checklist progress.
         if (target <= 0)
         {
             throw new ArgumentOutOfRangeException(nameof(target), "The target must be greater than zero.");
@@ -28,6 +30,7 @@ public class ChecklistGoal : Goal
         _bonus = bonus;
     }
 
+    // Adds one completion until the target is reached.
     public override void RecordEvent()
     {
         if (!IsComplete())
@@ -36,8 +39,10 @@ public class ChecklistGoal : Goal
         }
     }
 
+    // The manager checks this after recording an event to award the one-time bonus.
     public override bool IsComplete() => _amountCompleted >= _target;
 
+    // Supplies the completion bonus to GoalManager when the target is met.
     public override int GetBonusPoints() => _bonus;
 
     public override string GetDetailsString()
@@ -46,6 +51,7 @@ public class ChecklistGoal : Goal
             $"(bonus: {_bonus} points)";
     }
 
+    // Persists the target, bonus, and current count along with the shared goal data.
     public override string GetRepresentation()
     {
         return $"ChecklistGoal|{EncodeField(GetShortName())}|{EncodeField(GetDescription())}|" +

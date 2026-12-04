@@ -1,3 +1,4 @@
+// Coordinates the menu, goal list, scoring, and saving/loading for the application.
 public class GoalManager
 {
     private List<Goal> _goals;
@@ -9,6 +10,7 @@ public class GoalManager
         _score = 0;
     }
 
+    // Runs the menu and routes each choice to the goal operation that handles it.
     public void Start()
     {
         Console.Write("Player name: ");
@@ -57,6 +59,7 @@ public class GoalManager
         }
     }
 
+    // Shows the score and the rank calculated from that score.
     public void DisplayPlayerInfo(string playerName)
     {
         string rank = GetRankTitle(_score);
@@ -73,6 +76,7 @@ public class GoalManager
         }
     }
 
+    // Lists goal names with indexes that can be used when recording an event.
     public void ListGoalNames()
     {
         if (_goals.Count == 0)
@@ -87,6 +91,7 @@ public class GoalManager
         }
     }
 
+    // Uses polymorphism: each goal builds its own status and progress text.
     public void ListGoalDetails()
     {
         if (_goals.Count == 0)
@@ -102,6 +107,7 @@ public class GoalManager
         }
     }
 
+    // Collects goal details and constructs the selected derived goal type.
     public void CreateGoal()
     {
         Console.WriteLine("Choose a goal type:");
@@ -132,6 +138,7 @@ public class GoalManager
         Console.WriteLine("Goal created.");
     }
 
+    // Calls the selected goal's behavior, then awards its points and any completion bonus.
     public void RecordEvent()
     {
         if (_goals.Count == 0)
@@ -174,6 +181,7 @@ public class GoalManager
         }
     }
 
+    // Writes the score and each goal's type-specific representation to a text file.
     public void SaveGoals()
     {
         string fileName = ReadFileName("File name to save to (goals.txt): ");
@@ -195,6 +203,7 @@ public class GoalManager
         }
     }
 
+    // Recreates goal objects from saved lines and restores the saved score and progress.
     public void LoadGoals()
     {
         string fileName = ReadFileName("File name to load (goals.txt): ");
@@ -340,6 +349,7 @@ public class GoalManager
         return 0;
     }
 
+    // Keeps asking until the user enters a whole number within the allowed range.
     private static int ReadInt(string prompt, int minimum, int maximum)
     {
         while (true)
@@ -356,6 +366,7 @@ public class GoalManager
         }
     }
 
+    // Reads a nonblank name or description from the user.
     private static string ReadRequiredValue(string prompt)
     {
         while (true)
@@ -376,6 +387,7 @@ public class GoalManager
         return ReadRequiredValue(string.Empty);
     }
 
+    // Uses goals.txt when the user leaves the file name blank.
     private static string ReadFileName(string prompt)
     {
         Console.Write(prompt);
