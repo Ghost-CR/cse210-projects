@@ -1,9 +1,10 @@
-using System;
-
+// Enhancement: The score unlocks four ranks, with progress and rank-up notices.
+// The rank is derived from the saved score, so it is restored automatically when goals load.
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello World! This is the EternalQuest Project.");
+        GoalManager manager = new GoalManager();
+        manager.Start();
     }
 }
